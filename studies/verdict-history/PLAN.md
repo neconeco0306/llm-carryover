@@ -45,3 +45,6 @@ summary, and `recheck.py` asks a sample again through the raw `/completion` endp
   run was started again from the beginning.
 - 24 December, 00:30, before any session had run: other jobs share the laptop, so no new trace
   starts after 45 minutes. Entries are traced in a seeded random order, and entries left out are listed.
+- 24 December, 00:52: paused after the six sessions and two traces so that another job could use the
+  laptop. `--resume` reads the finished calls back from the log and goes on; the numbers of
+  entries, orders and repeats are unchanged, and the 45 minutes now count model time.

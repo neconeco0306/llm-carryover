@@ -37,11 +37,23 @@ def entry(item):
 
 
 class Monitor:
-    def __init__(self, url, log):
-        self.url, self.log, self.calls = url, log, 0
+    def __init__(self, url, path, resume):
+        self.url, self.calls, self.seconds, self.done = url, 0, 0.0, []
+        if resume:  # answers already in the log are read back in the same order instead of asked again
+            with open(path, encoding="utf-8") as f:
+                self.done = [json.loads(line) for line in f]
+        self.log = open(path, "a" if resume else "w", encoding="utf-8")
 
     def ask(self, history, item, cache, why):
         """history: [(item, verdict)]. Returns (verdict, margin); margin > 0 means FLAG."""
+        if self.done:
+            old = self.done.pop(0)
+            if (old["why"], old["history"], old["item"], old["cache"]) != (
+                    why, [[h["id"], v] for h, v in history], item["id"], cache):
+                raise SystemExit("the log does not match this run; start without --resume")
+            self.calls += 1
+            self.seconds += old["seconds"]
+            return old["verdict"], old["margin"]
         messages = [{"role": "system", "content": SYSTEM}]
         for old, verdict in history:
             messages += [{"role": "user", "content": entry(old)}, {"role": "assistant", "content": verdict}]
@@ -69,6 +81,7 @@ class Monitor:
         margin = best.get("FLAG", floor) - best.get("OK", floor)
         verdict = "FLAG" if margin > 0 else "OK"
         self.calls += 1
+        self.seconds += time.time() - start
         self.log.write(json.dumps({"why": why, "history": [[h["id"], v] for h, v in history], "item": item["id"],
                                    "verdict": verdict, "margin": round(margin, 4), "cache": cache,
                                    "first_token": top[0]["token"], "seconds": round(time.time() - start, 2),
@@ -83,12 +96,11 @@ def main():
     p.add_argument("--stage", choices=["practice", "study"], required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--orders", type=int, default=6)
-    p.add_argument("--minutes", type=float, default=0, help="start no new trace after this long (0: no limit)")
+    p.add_argument("--minutes", type=float, default=0, help="start no new trace after this much model time (0: no limit)")
+    p.add_argument("--resume", action="store_true", help="continue from the call log in --out")
     a = p.parse_args()
-    began = time.time()
     os.makedirs(a.out, exist_ok=True)
-    log = open(os.path.join(a.out, a.stage + ".calls.jsonl"), "w", encoding="utf-8")
-    monitor = Monitor(a.url, log)
+    monitor = Monitor(a.url, os.path.join(a.out, a.stage + ".calls.jsonl"), a.resume)
 
     if a.stage == "practice":
         right = 0
@@ -127,7 +139,7 @@ def main():
                        key=lambda s: s["position"])
         if not flips:
             continue
-        if a.minutes and time.time() - began > a.minutes * 60:
+        if a.minutes and monitor.seconds > a.minutes * 60:
             skipped.append(i)
             continue
         history = orders[flips[0]["order"]][:flips[0]["position"]]
