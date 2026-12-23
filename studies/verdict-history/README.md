@@ -77,7 +77,10 @@ python3 recheck.py --url http://127.0.0.1:8097 results/mine
 ```
 
 Machine: 2-core Intel i5-5350U, 8 GB, CPU only, llama.cpp at commit `4066b9d`. Model file SHA-256 starts with
-`ec2d5801640099e9`. The study took 46 minutes of model time. LFM3-1.7B also got 7 of 8 practice entries right; the plan's
+`ec2d5801640099e9`. The study used 46 minutes of model time, which is not a speed
+measurement: another job ran on the same laptop during about 12 tracing calls. No call timed out or failed, and the two
+prompts asked both during and after that job gave identical margins. The slowdown did use up part of the 45-minute
+limit, so it may be why two entries were not traced. LFM3-1.7B also got 7 of 8 practice entries right; the plan's
 tie rule chose MiniCPM5-2B.
 
 Claude Code wrote the plan, the entries, the code and this page under the maintainer's direction.
