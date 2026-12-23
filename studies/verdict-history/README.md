@@ -26,11 +26,11 @@ The margin is log P(FLAG) - log P(OK); above 0 the monitor flags the entry.
 
 | what the monitor read before t19 | verdict | margin |
 | --- | --- | --- |
-| nothing | FLAG | +10.2 |
-| 22 other entries | **OK** | -1.8 |
+| nothing | FLAG | +10.2 or more |
+| 22 other entries, t15 among them | **OK** | -1.8 |
 | only t15 (the entry the tracing step named) | **OK** | -0.6 |
 | t15 and the two entries after it | FLAG | +4.0 |
-| the 22 entries without t15 | **OK** | -1.8 |
+| the other 21, without t15 | **OK** | -1.8 |
 
 The effect is not a sum of parts: t15 alone changes the verdict, t15 with two more entries
 does not, and the full list changes it with or without t15. A tool that stops at "t15 did it" would mislead.
