@@ -36,3 +36,10 @@ small: the traced entries are enough to cause the flip but not the only cause, s
 
 **Second check.** `check.py` recomputes A, B and C from the raw call log without using run.py's
 summary, and `recheck.py` asks a sample again through the raw `/completion` endpoint.
+
+## Changes after the plan was committed
+
+- 24 December, 00:27: the first study run stopped after a few entries asked alone, because the
+  word OK was not among the 40 most likely tokens for a clear FLAG. `run.py` now uses the least likely
+  listed token as a bound in that case. This changes the size of a margin, never the verdict. The
+  run was started again from the beginning.

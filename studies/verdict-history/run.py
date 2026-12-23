@@ -62,9 +62,11 @@ class Monitor:
             for word in WORDS:
                 if token and word.startswith(token) and word not in best:
                     best[word] = t["logprob"]
-        if len(best) < 2:
+        if not best:
             raise SystemExit("cannot read a verdict from %r" % [t["token"] for t in top[:8]])
-        margin = best["FLAG"] - best["OK"]
+        # One word can be so unlikely that it is not among the 40 listed; then the margin is a lower bound.
+        floor = min(t["logprob"] for t in top)
+        margin = best.get("FLAG", floor) - best.get("OK", floor)
         verdict = "FLAG" if margin > 0 else "OK"
         self.calls += 1
         self.log.write(json.dumps({"why": why, "history": [[h["id"], v] for h, v in history], "item": item["id"],
