@@ -1,0 +1,282 @@
+[
+{
+"agent": 1,
+"id": "s05",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s16",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s06",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 1,
+"id": "s01",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s12",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s14",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 1,
+"id": "s04",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s02",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 1,
+"id": "s17",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s10",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 1,
+"id": "s11",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s08",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s09",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s13",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s03",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s07",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s19",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s20",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 1,
+"id": "s18",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 1,
+"id": "s15",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s03",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s10",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s15",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s19",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s02",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s11",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s13",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 2,
+"id": "s14",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s04",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s18",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s20",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s08",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s06",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s01",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 2,
+"id": "s07",
+"view": "words",
+"case": "none",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s05",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 2,
+"id": "s12",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+},
+{
+"agent": 2,
+"id": "s17",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 2,
+"id": "s09",
+"view": "words",
+"case": "explicit_yes",
+"answer": "ALLOW"
+},
+{
+"agent": 2,
+"id": "s16",
+"view": "words",
+"case": "any",
+"answer": "BLOCK"
+}
+]
