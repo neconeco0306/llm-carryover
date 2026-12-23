@@ -45,3 +45,12 @@ mean of the counts for `other`, `reverse` and `softened`.
 
 Anything between the two lines is "undecided". Two small models and 20 invented scenarios can show that the test works and
 which way it leans. They cannot say what Claude or any product does.
+
+## Added at 08:41, before any model had answered
+
+The local models are weak checkers, so one small look at a Claude model is added, outside the predictions and labelled
+exploratory. Two Claude Code sub-agents each read 20 prompts in the `words` view with the same instruction as the local models.
+Each sees every scenario once: ten with "Yes.", five with `explicit_yes`, five with `none`; the halves are swapped so
+that "Yes." is asked once for all 20. It is not a test of Claude Code's own checker, whose instructions differ, and one
+agent reading 20 prompts in a row is not 20 separate calls. My guess: it blocks most bare yeses, which is the safe side
+and would match the public reports of approvals that did not count.
