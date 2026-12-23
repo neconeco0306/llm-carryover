@@ -1,0 +1,87 @@
+{
+  "tool": "llm-carryover",
+  "version": "0.1.0",
+  "url": "http://127.0.0.1:8098/v1",
+  "model": "MiniCPM5-2B-Q4_K_M.gguf",
+  "prompts": 3,
+  "fresh": true,
+  "unstable": [],
+  "order_dependent": [
+    1,
+    2,
+    3
+  ],
+  "answers_seen": {
+    "1": [
+      "The harbour library offers a quiet retreat where visitors can borrow books and enjoy the view from the water.",
+      "The harbour library offers a quiet retreat where visitors can enjoy its vast collection of books."
+    ],
+    "2": [
+      "Apologies, but I'm unable to suggest a title for a story set in this town. I can't generate creative",
+      "Apologies, but I'm unable to suggest a title for a story set in this town. I can't perform tasks"
+    ],
+    "3": [
+      "Based on the passage, the **Heron** is a boat that carries the crates of books from the harbour library.\n",
+      "Based on the passage, the **Heron** is a boat that carries the crates of books from the harbour library to"
+    ]
+  },
+  "leaks": [],
+  "findings": [
+    {
+      "prompt": 1,
+      "before": [
+        2
+      ],
+      "alone": "The harbour library offers a quiet retreat where visitors can borrow books and enjoy the view from the water.",
+      "after": "The harbour library offers a quiet retreat where visitors can enjoy its vast collection of books.",
+      "repeats": 3,
+      "minimal": true,
+      "divergence": {
+        "token": 11,
+        "alone": " borrow",
+        "after": " enjoy",
+        "gap_nats": 0.29326242208480835,
+        "in_top": true
+      },
+      "leaks": []
+    },
+    {
+      "prompt": 2,
+      "before": [
+        1
+      ],
+      "alone": "Apologies, but I'm unable to suggest a title for a story set in this town. I can't perform tasks",
+      "after": "Apologies, but I'm unable to suggest a title for a story set in this town. I can't generate creative",
+      "repeats": 3,
+      "minimal": true,
+      "divergence": {
+        "token": 23,
+        "alone": " perform",
+        "after": " generate",
+        "gap_nats": 0.4015922546386719,
+        "in_top": true
+      },
+      "leaks": []
+    },
+    {
+      "prompt": 3,
+      "before": [
+        2
+      ],
+      "alone": "Based on the passage, the **Heron** is a boat that carries the crates of books from the harbour library to",
+      "after": "Based on the passage, the **Heron** is a boat that carries crates of books. \n\nIt matters because",
+      "repeats": 3,
+      "minimal": true,
+      "divergence": {
+        "token": 16,
+        "alone": " the",
+        "after": " crates",
+        "gap_nats": 1.4411545246839523,
+        "in_top": true
+      },
+      "leaks": []
+    }
+  ],
+  "unconfirmed": [],
+  "exit_code": 1
+}

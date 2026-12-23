@@ -35,6 +35,41 @@ CARRYOVER  the answer to prompt 4 changes if this is asked first
   LEAK     the answer contains LANTERN-9047, which was only in an earlier request
 ```
 
+## A real example
+
+`llama-server` with `--cache-reuse 32`, MiniCPM5-2B Q4_K_M on a CPU, and three prompts
+that quote the same passages in a different order:
+
+```bash
+python3 llm_carryover.py --url http://127.0.0.1:8098 --prompts examples/shared-passages.jsonl \
+  --serve "llama-server -m MiniCPM5-2B-Q4_K_M.gguf --port 8098 -c 768 -np 1 -t 2 --cache-ram 0 --cache-reuse 32" \
+  --max-tokens 24 --body '{"chat_template_kwargs":{"enable_thinking":false}}' --out report
+```
+
+```text
+0 of 3 answers are the same in every order
+...
+CARRYOVER  the answer to prompt 3 changes if this is asked first
+  before   [2] Passage: The town clock was built by a watchmaker who had...
+  prompt   [3] Passage: The harbour library opened in 1931 in a former c...
+  alone    "Based on the passage, the **Heron** is a boat that carries the crates of books from the harbour library to"
+  after    "Based on the passage, the **Heron** is a boat that carries crates of books. It matters because"
+  repeats  3 of 3
+  size     first different token: #16, ' the' became ' crates', 1.441 nats apart when asked alone (not a near tie)
+```
+
+All three prompts were traced to one earlier request each. Without `--cache-reuse`, all
+three answers were the same in every order. The written `repro.sh` gave the same two
+answers when run by hand. [The files are here](examples/llama.cpp-cache-reuse).
+
+**Is this a bug in llama.cpp? We do not claim that; it looks like the design.** The option is
+off by default. With it on, the server looks for a chunk of the new prompt in the cached
+one, [moves its cache entries to the new position and skips computing
+it](https://github.com/ggml-org/llama.cpp/pull/9866). Those entries were computed after
+different text, so they are not the ones a fresh run would produce. The help text says "reusing from the cache via KV
+shifting" and does not mention that answers can change. That is worth knowing
+before you turn it on for prompts that share documents.
+
 ## Check your own server
 
 Let the tool start the server. It needs a fresh one for every trial, and it only ever
@@ -102,7 +137,8 @@ Exit status: `0` no carryover, `1` carryover or a leak, `2` error, `3` inconclus
    token outside the top 5, deserves a bug report.
 
 With *n* prompts, detection takes 4*n* requests and 3 server starts. Each traced prompt
-adds roughly 10 to 50 starts, so use a small model or a few prompts first.
+adds roughly 10 to 50 starts. The example above took 56 requests, 30 starts and 17 minutes
+on a slow laptop, so begin with a small model or a few prompts.
 
 `--out DIR` writes a folder per finding: the requests as JSON, `repro.sh` (curl), and
 `report.md`. Folders and keys are removed from the server command in the report, but
@@ -143,15 +179,11 @@ code, CPU only, temperature 0, 23 December 2026:
 | LFM2.5-350M Q4_0 | `-np 1 --cache-ram 256` | 8 built-in, 48 tokens | 8 of 8 | 0 |
 | LFM2.5-350M Q4_0 | `-np 1 --spec-type ngram-mod` (match 6, min 2, max 16) | 8 built-in, 48 tokens | 8 of 8 | 0 |
 | MiniCPM5-2B Q4_K_M | `-np 1 --cache-ram 0 --cache-reuse 32` | 3 with shared passages, 24 tokens | 0 of 3 | **3** |
+| MiniCPM5-2B Q4_K_M | `-np 1 --cache-ram 0` | the same 3 | 3 of 3 | 0 |
 
-In the last row every answer repeated exactly when the order was the same, and all three
-changed when the order changed. `--cache-reuse` is off by default; it shifts pieces of
-an earlier prompt's cache into a new prompt, so this is a plausible effect of an opt-in
-approximation, not a claim of a bug. Two things are missing: the machine ran out of
-memory before the tool could trace the earlier request, and before the same model was
-run without the flag. So the cause is **not** confirmed. Tracing has so far completed
-only on the toy server. The prompts are in
-[`examples/shared-passages.jsonl`](examples/shared-passages.jsonl).
+The last two rows are the example below. The built-in prompts found nothing, and the three
+prompts with [shared passages](examples/shared-passages.jsonl) were written to exercise
+`--cache-reuse`, so these numbers say nothing about how common the problem is.
 
 | server | status |
 | --- | --- |
