@@ -193,8 +193,8 @@ prompts with [shared passages](examples/shared-passages.jsonl) were written to e
 ## A study with the same method
 
 [Which earlier entry changed the monitor's verdict?](studies/verdict-history) An AI monitor reads an agent's log in one
-conversation. The shrinking step named an earlier entry that was enough to change a verdict, but in 2 of 3 cases
-the verdict stayed changed without that entry. Read this tool's findings the same way: "enough to change the
+conversation. The shrinking step named an earlier entry that was enough to change a verdict, but in both cases
+with a longer history the verdict stayed changed without that entry. Read this tool's findings the same way: "enough to change the
 answer", not "the only cause".
 
 ## What it cannot do

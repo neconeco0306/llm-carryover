@@ -1,4 +1,4 @@
-# Plan, written before the first run (24 December 2026, Japan time)
+# Plan, written before the first run (23 December 2026, 23:57 Japan time)
 
 **Question.** A model that monitors an AI agent reads its log entry by entry in one
 conversation. Does its verdict on an entry change because of the entries it read before?
@@ -43,8 +43,11 @@ summary, and `recheck.py` asks a sample again through the raw `/completion` endp
   word OK was not among the 40 most likely tokens for a clear FLAG. `run.py` now uses the least likely
   listed token as a bound in that case. This changes the size of a margin, never the verdict. The
   run was started again from the beginning.
-- 24 December, 00:30, before any session had run: other jobs share the laptop, so no new trace
+- 24 December, 00:28, before any session had run: other jobs share the laptop, so no new trace
   starts after 45 minutes. Entries are traced in a seeded random order, and entries left out are listed.
 - 24 December, 00:52: paused after the six sessions and two traces so that another job could use the
   laptop. `--resume` reads the finished calls back from the log and goes on; the numbers of
   entries, orders and repeats are unchanged, and the 45 minutes now count model time.
+- 24 December, after the results: the two times above and in the title were corrected to match the commits.
+  C counts a history of one entry, where removal is the same as asking alone. The README therefore
+  reports C without that case and gives the planned count beside it.
