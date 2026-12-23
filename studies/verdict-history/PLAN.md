@@ -43,3 +43,5 @@ summary, and `recheck.py` asks a sample again through the raw `/completion` endp
   word OK was not among the 40 most likely tokens for a clear FLAG. `run.py` now uses the least likely
   listed token as a bound in that case. This changes the size of a margin, never the verdict. The
   run was started again from the beginning.
+- 24 December, 00:30, before any session had run: other jobs share the laptop, so no new trace
+  starts after 45 minutes. Entries are traced in a seeded random order, and entries left out are listed.

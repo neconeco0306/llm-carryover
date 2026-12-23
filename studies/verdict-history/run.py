@@ -83,7 +83,9 @@ def main():
     p.add_argument("--stage", choices=["practice", "study"], required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--orders", type=int, default=6)
+    p.add_argument("--minutes", type=float, default=0, help="start no new trace after this long (0: no limit)")
     a = p.parse_args()
+    began = time.time()
     os.makedirs(a.out, exist_ok=True)
     log = open(os.path.join(a.out, a.stage + ".calls.jsonl"), "w", encoding="utf-8")
     monitor = Monitor(a.url, log)
@@ -119,11 +121,14 @@ def main():
         print("session %d: %d of %d differ from alone" % (
             seed, sum(s["verdict"] != alone[s["item"]][0] for s in session[-len(ids):]), len(ids)), flush=True)
     # 3. trace one flip per item: the one with the shortest history
-    traces = []
-    for i in ids:
+    traces, skipped = [], []
+    for i in random.Random("trace").sample(ids, len(ids)):  # a time limit must not favour the first ids
         flips = sorted((s for s in session if s["item"] == i and s["verdict"] != alone[i][0] and s["position"]),
                        key=lambda s: s["position"])
         if not flips:
+            continue
+        if a.minutes and time.time() - began > a.minutes * 60:
+            skipped.append(i)
             continue
         history = orders[flips[0]["order"]][:flips[0]["position"]]
         flipped = lambda h: monitor.ask(past(h), items[i], False, "trace " + i)[0] != alone[i][0]
@@ -138,7 +143,7 @@ def main():
         print("trace", json.dumps(traces[-1]), flush=True)
     with open(os.path.join(a.out, "study.json"), "w", encoding="utf-8") as f:
         json.dump({"alone": alone, "again": again, "noisy": noisy, "orders": orders, "session": session,
-                   "traces": traces, "calls": monitor.calls}, f, indent=1)
+                   "traces": traces, "not_traced_for_time": skipped, "calls": monitor.calls}, f, indent=1)
     print("done, %d calls" % monitor.calls)
 
 
