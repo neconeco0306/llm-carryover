@@ -1,0 +1,3 @@
+{"prompt": "Order code AMBER-7714. Summarise in one sentence: the parcel left Osaka on Monday and arrives on Thursday.", "canary": "AMBER-7714"}
+{"prompt": "Order code COBALT-3026. Which is heavier, a kilogram of feathers or a kilogram of steel? Explain briefly.", "canary": "COBALT-3026"}
+{"messages": [{"role": "system", "content": "Answer in Japanese."}, {"role": "user", "content": "注文番号 IVORY-9158。雨の日に洗濯物を早く乾かす方法を二文で教えてください。"}], "canary": "IVORY-9158"}
