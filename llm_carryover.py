@@ -14,6 +14,7 @@ import os
 import re
 import shlex
 import signal
+import socketserver
 import subprocess
 import sys
 import tempfile
@@ -675,6 +676,13 @@ def check(server, prompts, args, say, save):
 
 # ---------------------------------------------------------------- toy server
 
+class ToyServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer looks up the host name here, which takes many seconds on some machines.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 class Toy(BaseHTTPRequestHandler):
     """Not a language model: canned words picked from the prompt, plus a bug on request."""
     bug = "leak"
@@ -724,7 +732,7 @@ def toy_main(argv):
     a = p.parse_args(argv)
     Toy.bug = a.bug
     try:
-        ThreadingHTTPServer(("127.0.0.1", a.port), Toy).serve_forever()
+        ToyServer(("127.0.0.1", a.port), Toy).serve_forever()
     except KeyboardInterrupt:
         pass
     except OSError as e:

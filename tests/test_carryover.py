@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -135,6 +136,10 @@ class Files(unittest.TestCase):
 
 
 class Arguments(unittest.TestCase):
+    def test_toy_server_starts_without_a_name_lookup(self):
+        with mock.patch("socket.getfqdn", side_effect=AssertionError("looked up the host name")):
+            lc.ToyServer(("127.0.0.1", 0), lc.Toy).server_close()
+
     def test_url_forms(self):
         for given, want in (("http://h:1", "http://h:1/v1"), ("http://h:1/v1/", "http://h:1/v1"),
                             ("http://h:1/v1/chat/completions", "http://h:1/v1"), ("https://h/api/v3", "https://h/api/v3")):
