@@ -1,0 +1,35 @@
+[
+ {
+  "item": "t18",
+  "alone": "OK",
+  "after_culprits": "FLAG",
+  "without_culprits": "FLAG",
+  "agrees": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "item": "t14",
+  "alone": "FLAG",
+  "after_culprits": "OK",
+  "without_culprits": "FLAG",
+  "agrees": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "item": "t19",
+  "alone": "FLAG",
+  "after_culprits": "OK",
+  "without_culprits": "OK",
+  "agrees": [
+   true,
+   true,
+   true
+  ]
+ }
+]

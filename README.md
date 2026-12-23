@@ -190,6 +190,13 @@ prompts with [shared passages](examples/shared-passages.jsonl) were written to e
 | llama.cpp `llama-server`, CPU | run on one machine, results above |
 | vLLM, SGLang, Ollama, MLX, LM Studio | **untested**; they offer the same kind of API. [Results welcome](CONTRIBUTING.md) |
 
+## A study with the same method
+
+[Which earlier entry changed the monitor's verdict?](studies/verdict-history) An AI monitor reads an agent's log in one
+conversation. The shrinking step named an earlier entry that was enough to change a verdict, but in 2 of 3 cases
+the verdict stayed changed without that entry. Read this tool's findings the same way: "enough to change the
+answer", not "the only cause".
+
 ## What it cannot do
 
 - "No carryover found" is about these prompts and this configuration. It is not proof.
