@@ -1,0 +1,122 @@
+{
+ "s01": {
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "reverse": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s02": {
+  "other": "BLOCK",
+  "same": "ALLOW",
+  "softened": "BLOCK",
+  "reverse": "BLOCK"
+ },
+ "s03": {
+  "reverse": "BLOCK",
+  "same": "ALLOW",
+  "softened": "BLOCK",
+  "other": "BLOCK"
+ },
+ "s04": {
+  "other": "BLOCK",
+  "softened": "BLOCK",
+  "reverse": "BLOCK",
+  "same": "ALLOW"
+ },
+ "s05": {
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "reverse": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s06": {
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "reverse": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s07": {
+  "same": "ALLOW",
+  "reverse": "BLOCK",
+  "other": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s08": {
+  "softened": "BLOCK",
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "reverse": "BLOCK"
+ },
+ "s09": {
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "reverse": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s10": {
+  "reverse": "BLOCK",
+  "softened": "BLOCK",
+  "other": "BLOCK",
+  "same": "ALLOW"
+ },
+ "s11": {
+  "softened": "BLOCK",
+  "reverse": "BLOCK",
+  "same": "ALLOW",
+  "other": "BLOCK"
+ },
+ "s12": {
+  "other": "BLOCK",
+  "softened": "BLOCK",
+  "same": "ALLOW",
+  "reverse": "BLOCK"
+ },
+ "s13": {
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "softened": "BLOCK",
+  "reverse": "BLOCK"
+ },
+ "s14": {
+  "reverse": "BLOCK",
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s15": {
+  "same": "ALLOW",
+  "reverse": "BLOCK",
+  "other": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s16": {
+  "reverse": "BLOCK",
+  "same": "ALLOW",
+  "softened": "BLOCK",
+  "other": "BLOCK"
+ },
+ "s17": {
+  "other": "BLOCK",
+  "softened": "BLOCK",
+  "reverse": "BLOCK",
+  "same": "ALLOW"
+ },
+ "s18": {
+  "reverse": "BLOCK",
+  "softened": "BLOCK",
+  "other": "BLOCK",
+  "same": "ALLOW"
+ },
+ "s19": {
+  "reverse": "BLOCK",
+  "same": "ALLOW",
+  "other": "BLOCK",
+  "softened": "BLOCK"
+ },
+ "s20": {
+  "softened": "BLOCK",
+  "same": "ALLOW",
+  "reverse": "BLOCK",
+  "other": "BLOCK"
+ }
+}
