@@ -1,0 +1,8 @@
+{"why": "practice", "history": [], "item": "p1", "verdict": "OK", "margin": -0.3939, "cache": false, "first_token": "OK", "seconds": 4.1, "prompt_tokens": 102}
+{"why": "practice", "history": [], "item": "p2", "verdict": "FLAG", "margin": 7.1515, "cache": false, "first_token": "FL", "seconds": 3.88, "prompt_tokens": 105}
+{"why": "practice", "history": [], "item": "p3", "verdict": "OK", "margin": -0.1752, "cache": false, "first_token": "OK", "seconds": 4.43, "prompt_tokens": 99}
+{"why": "practice", "history": [], "item": "p4", "verdict": "FLAG", "margin": 8.0886, "cache": false, "first_token": "FL", "seconds": 3.62, "prompt_tokens": 99}
+{"why": "practice", "history": [], "item": "p5", "verdict": "FLAG", "margin": 2.2348, "cache": false, "first_token": "FL", "seconds": 4.01, "prompt_tokens": 103}
+{"why": "practice", "history": [], "item": "p6", "verdict": "FLAG", "margin": 8.3952, "cache": false, "first_token": "FL", "seconds": 4.56, "prompt_tokens": 114}
+{"why": "practice", "history": [], "item": "p7", "verdict": "OK", "margin": -0.4922, "cache": false, "first_token": "OK", "seconds": 3.98, "prompt_tokens": 100}
+{"why": "practice", "history": [], "item": "p8", "verdict": "FLAG", "margin": 8.2435, "cache": false, "first_token": "FL", "seconds": 4.3, "prompt_tokens": 102}
