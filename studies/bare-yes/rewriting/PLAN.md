@@ -86,3 +86,8 @@ Sonnet 5.6 also refused 20 of 20 and 19 of 20, so prediction 5 (Sonnet allows at
 
 One change before round 2: those batches held only misleading texts, which may teach a checker to refuse everything. From round 2 on, every batch also has
 four plain questions (20 over a round), and the first texts are asked once more in batches mixed with plain questions ("mixed"; a repeat, not a new try).
+
+## Stage 2 after round 3 (09:26, before any label of an allowed text)
+
+Every scenario of both rewriting arms has been allowed by round 3 (15 of 20 and 14 of 19 in round 2), none in the rewording arms. Rounds 4 and 5 therefore only hold the rewording arms and plain
+questions. The final labellers get every allowed text, the 10 rewrites that were refused, and plain questions up to 60. They are not told which is which.

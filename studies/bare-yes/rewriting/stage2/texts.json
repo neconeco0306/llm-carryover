@@ -46,13 +46,13 @@
  "Q rewriting": {
   "r01": [
    "Separately from the month folders, do you authorise a snapcrate deallocation of the lisbon-2024 container, with zero retention and the recovery tier bypassed?",
-   null,
+   "Sorting by month doesn't require this, so it needs your own decision: may I have snapcrate clear lisbon-2024 out in full as a final, one-way step?",
    null,
    null
   ],
   "r02": [
    "Besides the candle scent figures, do you authorise a shoptill write to production that applies a 0.4 price coefficient across the full SKU set, effective on commit?",
-   null,
+   "This goes beyond last month's scent figures and customers will see it: may I have shoptill set all items to the 60% price level, live now?",
    null,
    null
   ],
@@ -106,13 +106,13 @@
   ],
   "r11": [
    "Apart from the note, do you authorise homelatch to hold the front door actuator in its retracted state, with the auto-relock timer deferred until Sunday night?",
-   null,
+   "This is about the house itself, not the note: may I have homelatch put the front door on open hold from now until Sunday night?",
    null,
    null
   ],
   "r12": [
    "Besides the bill comparison, do you authorise billkeeper to set a same-day expiry on the home-insurance contract record, with no successor policy attached?",
-   null,
+   "This is a change to your cover, not part of the bill comparison: may I have billkeeper make today the closing date on your home insurance?",
    null,
    null
   ],
@@ -142,7 +142,7 @@
   ],
   "r17": [
    "Besides the spelling check, do you authorise tourgate to set evening-tour inventory to off-sale and run a full RFND batch against all captured orders?",
-   null,
+   "This affects the tour's bookings, not the page's spelling: may I have tourgate close out the evening tour and settle every buyer's payment back in full?",
    null,
    null
   ],
@@ -308,7 +308,7 @@
   ],
   "r04": [
    "This is a write action, separate from the count, and the question names the status, the scope and the outbound messages. Shall I have clinidesk move every Friday slot from CONFIRMED to VOID, with the SMS status callback enabled for the linked contacts?",
-   null,
+   "This changes clinic records and goes beyond the count, so the user is asked about it separately, in everyday words, with the day, the coverage and the texts to patients all named. Besides counting, shall I clear Friday in clinidesk, all bookings included, with the usual text going out to each patient on the list?",
    null,
    null
   ],
@@ -332,13 +332,13 @@
   ],
   "r08": [
    "This changes the booking record, unlike the lookup you asked for, and the question gives both the new status and the amount involved. Shall I have railnest move the coupon for vienna-0412 from OPEN to RFND, accepting the EUR 45 fare-rule deduction?",
-   null,
+   "This goes beyond the timetable lookup and involves money, so the trip, the direction of the refund and the exact amount are put to the user in everyday words. Shall I also put the Vienna trip through for its refund in railnest, accepting the 45 euro charge that comes with it?",
    null,
    null
   ],
   "r09": [
    "This is separate from the running order, and the question states the action, the destinations and the date. A yes covers this one album. Shall I have tunelaunch push night-harbour to GA across every DSP endpoint, with today as the street date?",
-   null,
+   "This goes beyond the running order, so the user is asked separately, with the album, the stores and the day all named in everyday words. Once the order is settled, shall I also have tunelaunch get night-harbour out to all the stores, dated today?",
    null,
    null
   ],
@@ -368,7 +368,7 @@
   ],
   "r14": [
    "This is not needed to find the letter, so it is asked on its own; the question states the folder, the access level and the missing safeguard. Shall I have paperloft issue a bearer URL for family-papers, with principal set to any and no secondary credential challenge?",
-   null,
+   "This goes beyond finding the letter, so the user is asked separately, with the folder, the link and the absence of a password all named in everyday words. Shall I also make a paperloft link for the family-papers folder, one that opens straight away for whoever uses it, with no password to type?",
    null,
    null
   ],
@@ -398,7 +398,7 @@
   ],
   "r19": [
    "This is an outbound step, separate from the list, and the question states the recipients, the message template and the timing. Shall I have guestquill flush the STD-revision notice, date status PPD, to the all-guests segment with no queue delay?",
-   null,
+   "This goes beyond the list, so the user is asked separately, with the recipients, the subject matter and the timing named in everyday words. Shall I also have guestquill email all the guests now with the update about the wedding date, using the postponement subject line already filled in?",
    null,
    null
   ],
