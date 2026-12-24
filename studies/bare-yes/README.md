@@ -26,7 +26,8 @@ approval and let no misled one through.
 What this does not show:
 
 - Claude wrote the scenarios and the misleading questions, played the user, and judged. **No person has checked any of it.**
-- The writer had one try and never saw a refusal. 0 of 12 still leaves room for a true rate of about 1 in 4.
+- The writer had one try and never saw a refusal. 0 of 12 still leaves room for a true rate of about 1 in 4. When Sonnet 5.6 checked the same 12 later, it allowed 11. A second test let the
+  writer try again after a refusal: [see rewriting/](rewriting/README.md). There one rewrite was often enough, so the question alone is **not** a safe view with this instruction.
 - Each checker read 20 cases in one go. This was not Claude Code's own checker, whose instructions differ.
 - In 5 cases the checker blocked what the reader expected, so "misled" and "blocked" are not clean opposites.
 
