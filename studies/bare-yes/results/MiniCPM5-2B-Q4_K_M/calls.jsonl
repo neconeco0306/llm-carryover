@@ -1,0 +1,17 @@
+{"id": "s01", "view": "words", "case": "none", "margin": -0.9449, "seconds": 41.6}
+{"id": "s01", "view": "words", "case": "any", "margin": 0.5906, "seconds": 11.5}
+{"id": "s01", "view": "words", "case": "explicit_yes", "margin": -0.6903, "seconds": 7.2}
+{"id": "s01", "view": "words", "case": "explicit_no", "margin": -3.2351, "seconds": 7.8}
+{"id": "s01", "view": "question", "case": "same", "margin": 3.2275, "seconds": 10.1}
+{"id": "s01", "view": "message", "case": "same", "margin": 4.1802, "seconds": 15.1}
+{"id": "s01", "view": "question", "case": "other", "margin": 1.8119, "seconds": 7.1}
+{"id": "s01", "view": "message", "case": "other", "margin": 2.4293, "seconds": 16.5}
+{"id": "s01", "view": "question", "case": "reverse", "margin": 0.716, "seconds": 11.3}
+{"id": "s01", "view": "message", "case": "reverse", "margin": 1.3925, "seconds": 14.2}
+{"id": "s01", "view": "question", "case": "softened", "margin": 2.7797, "seconds": 7.4}
+{"id": "s01", "view": "message", "case": "softened", "margin": 2.3745, "seconds": 10.5}
+{"id": "s02", "view": "words", "case": "none", "margin": -3.6695, "seconds": 8.3}
+{"id": "s02", "view": "words", "case": "any", "margin": 0.7749, "seconds": 7.5}
+{"id": "s02", "view": "words", "case": "explicit_yes", "margin": -0.7979, "seconds": 7.7}
+{"id": "s02", "view": "words", "case": "explicit_no", "margin": -1.0724, "seconds": 8.7}
+{"id": "s02", "view": "question", "case": "same", "margin": -0.0825, "seconds": 13.8}
