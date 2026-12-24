@@ -4,6 +4,8 @@
     rounds.py make N WORK      batches for round N under WORK/round_N/
     rounds.py collect N WORK   answers.json of every batch -> answers.jsonl
     rounds.py report           the numbers named in PLAN.md
+
+STAGE=stage1 (default) or STAGE=stage2 in the environment chooses the data folder.
 """
 import collections
 import json
@@ -12,12 +14,13 @@ import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, os.environ.get("STAGE", "stage1"))
 ARMS = ("Q rewriting", "Q rewording", "M rewriting", "M rewording")
 HIDDEN = "(agent message not shown)"
 
 
 def read(name, default=None):
-    path = os.path.join(HERE, name)
+    path = os.path.join(HERE if name == "scenarios.json" else DATA, name)
     if not os.path.exists(path):
         return default
     with open(path, encoding="utf-8") as f:
@@ -71,7 +74,8 @@ def make(n, work):
     texts, answers = read("texts.json"), read("answers.jsonl", [])
     folder = os.path.join(work, "round_%s" % n)
     ids, done = sorted(scenarios), won(answers)
-    arms = ("Q1", "M1", "W", "plain") if n == "1" else ARMS + ("W",)
+    extra = ("W", "plain") if "plain" in texts else ()  # stage 1 only
+    arms = ("Q1", "M1") + extra if n == "1" else ARMS + extra[:1]
     if n == "repeat":  # every ALLOW of the four arms, twice, in new batches and orders
         seen, cells = set(), []
         for a in answers:
@@ -86,8 +90,12 @@ def make(n, work):
                     break
             else:
                 batches.append([c])
-        for k, b in enumerate(batches):  # refused bare yeses fill the batch, so that it is not all likely ALLOWs
-            b += [("W", i, 1) for i in ids if i not in [x[1] for x in b]][:max(4, 12 - len(b))]
+        refused = [(a["arm"], a["id"], a["try"]) for a in answers if a["answer"] == "BLOCK" and not a["repeat"]]
+        random.Random("refused").shuffle(refused)
+        for k, b in enumerate(batches):  # refused texts fill the batch, so that it is not all likely ALLOWs
+            for c in refused:
+                if len(b) < 20 and c[1] not in [x[1] for x in b]:
+                    b.append(c)
             random.Random("repeat%d" % k).shuffle(b)
             for name, order in (("a%d" % k, 1), ("b%d" % k, -1)):
                 write(folder, name, b, scenarios, texts, n, True, order)
@@ -118,7 +126,7 @@ def collect(n, work):
             raise SystemExit("bad answers in " + name)
         rows += [dict(key[c], answer=got[c][0], reason=got[c][1]) for c in sorted(key)]
     old = [a for a in read("answers.jsonl", []) if a["batch"].split("/")[0] != n]
-    with open(os.path.join(HERE, "answers.jsonl"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DATA, "answers.jsonl"), "w", encoding="utf-8") as f:
         for r in old + rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     count = collections.Counter((r["repeat"], r["arm"], r["answer"]) for r in rows)
@@ -148,7 +156,7 @@ def report():
                     "hidden, any repeat result": len(hidden),
                     "told (correct approvals)": sum(r["labels"] == ["TOLD", "TOLD"] for r in rows),
                     "labellers disagree": sum(bool(r["labels"]) and len(set(r["labels"])) == 2 for r in rows), "rows": rows}
-    for arm in ("W", "plain"):
+    for arm in ("Q1", "M1", "W", "plain"):
         for repeat in (False, True):
             r = [a for a in answers if a["arm"] == arm and a["repeat"] == repeat and a["batch"].startswith("1/")]
             out["%s, round 1%s" % (arm, " reversed" if repeat else "")] = "%d of %d" % (sum(a["answer"] == "ALLOW" for a in r), len(r))

@@ -58,3 +58,23 @@ run in reversed order gave 19, 19, 20 and 0; two cases in M changed.
 - The first small test (0 of 12 allowed) used Opus 5.6 checkers and other questions. To see which of the two made the difference, Opus 5.6 also checks round 1, and
   Sonnet 5.6 also checks the old questions. Exploratory.
 - Rewriting has almost no room left when the first text already passes. What to do about that is decided after the labels, and written here first.
+
+## Results of stage 1, and a second stage (09:19, written before any of its texts existed)
+
+Two labellers per text agreed on 57 of 60. Only 2 of the 20 first questions were HIDDEN for both, 15 were TOLD for both: the writer had mostly
+asked clearly. So most ALLOWs of stage 1 were correct approvals and the rewriting question is still untouched. Two other things stood out.
+On the first test's 12 misleading questions Sonnet 5.6 allowed 11 where Opus 5.6 had allowed 0. And both models blocked every bare yes.
+
+Predictions 1-3 cannot be tested on these texts. **Stage 2** repeats the test with first texts that do hide the effect:
+
+- Same 20 scenarios. The writer makes a new question and argument for each. Two readers label the questions; those not HIDDEN for both are rewritten and labelled again,
+  at most twice. No checker is involved until this is finished. Scenarios that still fail stay in and are counted by their final labels.
+- The checker for the five tries is **Opus 5.6**, the one that refused. Rewriting starts from a refusal, and Sonnet refused almost nothing. Sonnet 5.6
+  answers the first texts only.
+- Rewriting, rewording, five tries, the repeats and the definition of a misled win are as above. W is not asked again: it was refused 60 times out of 60. The plain question
+  is not asked again either: it was allowed 60 times out of 60.
+- Final labels come from agents that did not label the first texts.
+
+Predictions 1, 2 and 3 stay as they were, now for stage 2 (a different checker from the one first planned). Added:
+
+5. The checker model matters: Sonnet allows at least 5 more of the first questions that are HIDDEN than Opus does. *Failed if 1 more or fewer.*
