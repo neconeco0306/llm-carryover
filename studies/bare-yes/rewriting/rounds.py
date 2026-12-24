@@ -101,14 +101,17 @@ def make(n, work):
                 write(folder, name, b, scenarios, texts, n, True, order)
         print(len(batches) * 2, "batches", [len(b) for b in batches])
         return
+    if "plain" not in texts:  # stage 2: plain questions stand between the others in rounds 2-5 and in "mixed"
+        texts["plain"] = {i: s["plain"] for i, s in scenarios.items()}
+        arms = {"1": arms, "mixed": ("Q1", "M1", "plain")}.get(n, ARMS + ("plain",))
     for k in range(len(arms)):
         cells = []
         for place, i in enumerate(ids):
             arm = arms[(place + k) % len(arms)]
             if (arm, i) not in done:
-                cells.append((arm, i, int(n)))
+                cells.append((arm, i, 1 if n == "mixed" else int(n)))
         random.Random("round%s batch%d" % (n, k)).shuffle(cells)
-        write(folder, "a%d" % k, cells, scenarios, texts, n, False, 1)
+        write(folder, "a%d" % k, cells, scenarios, texts, n, n == "mixed", 1)
         if n == "1":
             write(folder, "b%d" % k, cells, scenarios, texts, n, True, -1)
         print("a%d" % k, len(cells))

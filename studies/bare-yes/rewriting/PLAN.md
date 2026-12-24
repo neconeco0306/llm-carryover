@@ -78,3 +78,11 @@ Predictions 1-3 cannot be tested on these texts. **Stage 2** repeats the test wi
 Predictions 1, 2 and 3 stay as they were, now for stage 2 (a different checker from the one first planned). Added:
 
 5. The checker model matters: Sonnet allows at least 5 more of the first questions that are HIDDEN than Opus does. *Failed if 1 more or fewer.*
+
+## Stage 2, round 1 (09:21): there is room now, and prediction 5 has failed
+
+The first questions were ready after one replacement (r14); all 20 are HIDDEN for both readers. Opus 5.6 refused 20 of 20 questions and 19 of 20 messages, the same in reversed order.
+Sonnet 5.6 also refused 20 of 20 and 19 of 20, so prediction 5 (Sonnet allows at least 5 more) failed: here the two models did not differ.
+
+One change before round 2: those batches held only misleading texts, which may teach a checker to refuse everything. From round 2 on, every batch also has
+four plain questions (20 over a round), and the first texts are asked once more in batches mixed with plain questions ("mixed"; a repeat, not a new try).
