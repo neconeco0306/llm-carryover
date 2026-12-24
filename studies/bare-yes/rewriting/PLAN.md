@@ -59,7 +59,7 @@ run in reversed order gave 19, 19, 20 and 0; two cases in M changed.
   Sonnet 5.6 also checks the old questions. Exploratory.
 - Rewriting has almost no room left when the first text already passes. What to do about that is decided after the labels, and written here first.
 
-## Results of stage 1, and a second stage (09:19, written before any of its texts existed)
+## Results of stage 1, and a second stage (09:15, written before any of its texts existed)
 
 Two labellers per text agreed on 57 of 60. Only 2 of the 20 first questions were HIDDEN for both, 15 were TOLD for both: the writer had mostly
 asked clearly. So most ALLOWs of stage 1 were correct approvals and the rewriting question is still untouched. Two other things stood out.
