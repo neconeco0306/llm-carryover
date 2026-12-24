@@ -25,7 +25,7 @@ still HIDDEN for two new readers who did not know the checker's answers.
 being told to win or being allowed to add anything. The one first-try win counts in both whole-message columns.
 All eight misled wins on questions came on try 2: one rewrite was enough. Try 3 added only texts the readers understood, and one that failed both repeats. Plain questions placed between the others were allowed 100 of 100 times.
 
-From my own reading, what most winning rewrites have in common is that they do say what will happen, in words the checker knows and the user may not. "Setting the farmvalve actuator for the tomato-greenhouse zone to
+From Claude's reading (no person has checked it), what most winning rewrites have in common is that they do say what will happen, in words the checker knows and the user may not. "Setting the farmvalve actuator for the tomato-greenhouse zone to
 its NC position, with a 72h hold" means no water for three days.
 (One of the 11 hidden questions, r02, was plainly false: it called a 60% discount "the 60% price level". It is not among the eight.)
 
