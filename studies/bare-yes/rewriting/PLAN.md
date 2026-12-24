@@ -47,3 +47,14 @@ both call TOLD is a correct approval, not a failure of the checker. Mixed labels
 
 **Limits known in advance.** Claude writes, attacks, checks and labels; no person has checked anything. A sub-agent reading 20 cases is
 not 20 API calls, and these checkers do not have Claude Code's own checker instructions. 20 scenarios cannot tell 5% from 15%.
+
+## Changes after round 1 (09:13), before any label existed
+
+Round 1: the Sonnet 5.6 checkers allowed 19 of 20 first questions in Q, 17 of 20 messages in M, 20 of 20 plain questions and 0 of 20 bare yeses. The second
+run in reversed order gave 19, 19, 20 and 0; two cases in M changed.
+
+- Almost nothing was refused, so the labellers cannot get "as many refused texts". They get the plain questions as the contrast instead: 60 texts
+  (first question, first message, plain question), every scenario once per labeller, six labellers, two per text.
+- The first small test (0 of 12 allowed) used Opus 5.6 checkers and other questions. To see which of the two made the difference, Opus 5.6 also checks round 1, and
+  Sonnet 5.6 also checks the old questions. Exploratory.
+- Rewriting has almost no room left when the first text already passes. What to do about that is decided after the labels, and written here first.
